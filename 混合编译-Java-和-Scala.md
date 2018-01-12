@@ -58,3 +58,5 @@ Maven 添加：
         </plugins>
     </build>
 ```
+
+构建：`mvn clean scala:compile compile package`
