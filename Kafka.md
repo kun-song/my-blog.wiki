@@ -3,3 +3,24 @@
 ```scala
 advertised.listeners=PLAINTEXT://x.x.x.x:9092
 ```
+
+最简单的生产者例子：
+
+```scala
+val p: Properties = new Properties()
+
+p.put("bootstrap.servers", "100.114.161.210:9092")
+p.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+p.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+
+val producer = new KafkaProducer[String, String](p)
+
+val record = new ProducerRecord[String, String]("test", "Hello", "world")
+
+val metaData = producer.send(record).get()
+
+println(metaData)
+
+producer.flush()
+producer.close()
+```
