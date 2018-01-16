@@ -4,6 +4,12 @@
 advertised.listeners=PLAINTEXT://x.x.x.x:9092
 ```
 
+否则会报如下错误：
+
+```scala
+org.apache.kafka.common.network.InvalidReceiveException: Invalid receive (size = 1903259917 larger than 104857600)
+```
+
 最简单的生产者例子：
 
 ```scala
