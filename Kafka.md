@@ -99,7 +99,37 @@ object KafkaSync {
 }
 ```
 
-异步方式：
+异步方式（Java 风格）：
+
+```scala
+object KafkaAsync {
+
+  def start(): Unit = {
+    val p: Properties = new Properties()
+    p.put("bootstrap.servers", "100.114.161.210:9092")
+    p.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+    p.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+
+    val producer = new KafkaProducer[String, String](p)
+    val record = new ProducerRecord[String, String]("test", "Hello", "world")
+
+    producer.send(record, ProducerCallback)
+
+    producer.flush()
+    producer.close()
+
+  }
+
+  object ProducerCallback extends Callback {
+    override def onCompletion(metadata: RecordMetadata, exception: Exception): Unit =
+      if (exception != null) exception.printStackTrace()
+      else println("async " + metadata)
+  }
+
+}
+```
+
+异步方式（Scala 风格）：
 
 ```scala
 
