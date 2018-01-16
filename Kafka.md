@@ -132,7 +132,33 @@ object KafkaAsync {
 异步方式（Scala 风格）：
 
 ```scala
+object KafkaAsync2 {
 
+  def start(): Unit = {
+    val p: Properties = new Properties()
+    p.put("bootstrap.servers", "100.114.161.210:9092")
+    p.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+    p.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+
+    val producer = new KafkaProducer[String, String](p)
+    val record = new ProducerRecord[String, String]("test", "Hello", "world")
+
+    producer.send(record, (meta: RecordMetadata, exception: Exception) => {
+      if (exception != null) exception.printStackTrace()
+      else println("async " + meta)
+    })
+
+    producer.flush()
+    producer.close()
+
+  }
+
+  implicit def f2ck(f: (RecordMetadata, Exception) => Unit): Callback =
+    new Callback {
+      override def onCompletion(metadata: RecordMetadata, exception: Exception): Unit = f(metadata, exception)
+    }
+
+}
 ```
 
 ## 消费者
