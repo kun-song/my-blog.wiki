@@ -80,7 +80,7 @@ JAVA_MAJOR_VERSION=$($JAVA -version 2>&1 | sed -e -n 's/.* version "([^.-]*).*"/
 ```scala
 object KafkaSync {
 
-  def start() = {
+  def start(): RecordMetadata = {
     val p: Properties = new Properties()
     p.put("bootstrap.servers", "100.114.161.210:9092")
     p.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
@@ -97,6 +97,12 @@ object KafkaSync {
   }
 
 }
+```
+
+异步方式：
+
+```scala
+
 ```
 
 # 消费者
