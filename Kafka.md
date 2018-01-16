@@ -75,25 +75,28 @@ JAVA_MAJOR_VERSION=$($JAVA -version 2>&1 | sed -e -n 's/.* version "([^.-]*).*"/
 
 # 生产者
 
-最简单的生产者例子：
+同步方式：
 
 ```scala
-val p: Properties = new Properties()
+object KafkaSync {
 
-p.put("bootstrap.servers", "100.114.161.210:9092")
-p.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
-p.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+  def start() = {
+    val p: Properties = new Properties()
+    p.put("bootstrap.servers", "100.114.161.210:9092")
+    p.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer")
+    p.put("value.serializer", "org.apache.kafka.common.serialization.StringSerializer")
 
-val producer = new KafkaProducer[String, String](p)
+    val producer = new KafkaProducer[String, String](p)
+    val record = new ProducerRecord[String, String]("test", "Hello", "world")
 
-val record = new ProducerRecord[String, String]("test", "Hello", "world")
+    val metaData = producer.send(record).get()
+    producer.flush()
+    producer.close()
 
-val metaData = producer.send(record).get()
+    metaData
+  }
 
-println(metaData)
-
-producer.flush()
-producer.close()
+}
 ```
 
 # 消费者
