@@ -1,4 +1,4 @@
-# 安装
+## 安装
 
 下载解压，然后修改 `config/server.properties` 配置文件：
 
@@ -15,7 +15,7 @@ zookeeper.connect=y.y.y.y:2181
 org.apache.kafka.common.network.InvalidReceiveException: Invalid receive (size = 1903259917 larger than 104857600)
 ```
 
-# 启动
+## 启动
 
 Kafka 依赖 Zookeeper，首先需要启动 Zookeeper，启动后在 broker 中使用如下命令测试 Zookeeper 是否可用：
 
@@ -45,7 +45,7 @@ JAVA_MAJOR_VERSION=$($JAVA -version 2>&1 | sed -e -n 's/.* version "([^.-]*).*"/
 
 修改后即可正常启动。
 
-# 命令行工具
+## 命令行工具
 
 `bin` 目录下提供了丰富的命令行工具集，可以实现创建主题、产生消息、消费消息等任务。
 
@@ -73,7 +73,7 @@ JAVA_MAJOR_VERSION=$($JAVA -version 2>&1 | sed -e -n 's/.* version "([^.-]*).*"/
 ./kafka-console-consumer.sh --zookeeper x.x.x.x:2181 --topic test --from-beginning
 ```
 
-# 生产者
+## 生产者
 
 同步方式：
 
@@ -135,7 +135,7 @@ object KafkaAsync {
 
 ```
 
-# 消费者
+## 消费者
 
 
 
