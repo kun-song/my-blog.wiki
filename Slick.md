@@ -20,6 +20,13 @@
   <version>2.7.2</version>
   <scope>compile</scope>
 </dependency>
+
+<dependency>
+  <groupId>org.slf4j</groupId>
+  <artifactId>slf4j-nop</artifactId>
+  <version>1.7.12</version>
+  <scope>test</scope>
+</dependency>
 ```
 
 Slick 默认读取 `resources/application.conf` 中的配置：
