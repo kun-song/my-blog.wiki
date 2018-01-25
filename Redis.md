@@ -37,3 +37,5 @@ NOTE:
 
 You only need to do one of the above things in order for the server to start accepting connections from the outside.
 ```
+
+按照提示，最简单的解决办法是将 `protected-mode yes` 中的 `yes` 修改为 `no`。
