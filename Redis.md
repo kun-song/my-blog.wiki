@@ -15,7 +15,7 @@ bind 127.0.0.1
 
 此时，用 Python 客户端连接会报错：
 
-```scala
+```
 redis.exceptions.ResponseError: DENIED Redis is running in protected mode because protected mode is enabled, no bind address was specified, no authentication password is requested to clients. 
 
 In this mode connections are only accepted from the loopback interface. If you want to connect from external computers to Redis you may adopt one of the following solutions: 
