@@ -39,3 +39,5 @@ You only need to do one of the above things in order for the server to start acc
 ```
 
 按照提示，最简单的解决办法是将 `protected-mode yes` 中的 `yes` 修改为 `no`。
+
+此时使用 `redis-server redis.conf` 启动后，不会自动后台运行，需要修改 `daemonize yes`，将 `yes` 改为 `no`。
