@@ -4,7 +4,7 @@
 2. `apt-get install make gcc`
 3. `tar -zxvf redis`
 4. `make`
-5. `make install`
+5. `cd src && make install`
 6. `redis-server redis.conf`
 
 开启远程连接，修改 `redis.conf` 文件，注释掉下面这行：
