@@ -125,3 +125,5 @@ OK
 ```
 
 可以看到，根据 key 的不同，该 key 将被分配在不同的 redis master node 上。
+
+`./redis-trib.rb check 100.114.231.142:6000` 可以随时检查集群各节点的状态。
