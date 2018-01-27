@@ -1,6 +1,6 @@
 至少需要 6 个节点，3 主 3 备，以两台机器为例。
 
-1、准备
+## 准备
 
 分别在 A B 机器上安装 redis，然后创建 `/redis-cluster` 文件夹，将 `redis.conf` 分别拷贝到这个文件夹，并按照如下方式修改配置：
 
@@ -18,14 +18,14 @@ port 7000
 cluster-config-file nodes.conf
 ```
 
-2、配置、启动 redis 实例
+## 配置、启动 redis 实例
 
 * 在 A 的 `/redis-cluster` 文件夹中创建 6000 7000 8000 三个文件夹，然后将 `redis.conf` 分别拷贝进去，并执行端口替换：`:s%/6379/6000`
 * 在 B 的 `/redis-cluster` 文件夹中创建 6001 7001 8001 三个文件夹，然后将 `redis.conf` 分别拷贝进去，并执行端口替换：`:s%/6379/6001`
 
 在 A B 分别启动 3 个 redis 实例：`redis-server 6000/redis.conf`。
 
-3、配置、创建集群
+## 配置、创建集群
 
 redis cluster 创建需要使用源码中的 `src/redis-trib.rb` 工具，该工具需要 Ruby 环境和 `redis-3.2.2.gem` 文件（`gem install redis-3.2.2.gem`），安装后即可创建集群：
 
@@ -96,7 +96,7 @@ M: bc790a8169c88227e5bb0af39d78a93957821c05 100.114.231.142:8000
 [OK] All 16384 slots covered.
 ```
 
-4、验证
+## 验证
 
 安装完成后，最简单的验证方式是使用 `redis-cli` 工具：
 
