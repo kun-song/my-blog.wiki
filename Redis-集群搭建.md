@@ -20,8 +20,8 @@ cluster-config-file nodes.conf
 
 ## 配置、启动 redis 实例
 
-* 在 A 的 `/redis-cluster` 文件夹中创建 6000 7000 8000 三个文件夹，然后将 `redis.conf` 分别拷贝进去，并执行端口替换：`:s%/6379/6000`
-* 在 B 的 `/redis-cluster` 文件夹中创建 6001 7001 8001 三个文件夹，然后将 `redis.conf` 分别拷贝进去，并执行端口替换：`:s%/6379/6001`
+* 在 A 的 `/redis-cluster` 文件夹中创建 6000 7000 8000 三个文件夹，然后将 `redis.conf` 分别拷贝进去，并执行端口替换：`:%s/6379/6000/g`
+* 在 B 的 `/redis-cluster` 文件夹中创建 6001 7001 8001 三个文件夹，然后将 `redis.conf` 分别拷贝进去，并执行端口替换：`:%s/6379/6001/g`
 
 在 A B 分别启动 3 个 redis 实例：`redis-server 6000/redis.conf`。
 
