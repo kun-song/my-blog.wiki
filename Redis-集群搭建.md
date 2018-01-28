@@ -30,7 +30,7 @@ cluster-config-file nodes.conf
 redis cluster 创建需要使用源码中的 `src/redis-trib.rb` 工具，该工具需要 Ruby 环境和 `redis-3.2.2.gem` 文件（`gem install redis-3.2.2.gem`），安装后即可创建集群：
 
 ```
-./redis-trib.rb create --replicas 1 100.114.231.142:7000 100.114.231.142:8000 100.114.231.142:6000 100.114.225.66:7001 100.114.225.66:8001 100.114.225.66: 6001
+./redis-trib.rb create --replicas 1 100.114.231.142:7000 100.114.231.142:8000 100.114.231.142:6000 100.114.225.66:7001 100.114.225.66:8001 100.114.225.66:6001
 ```
 
 * `redis-trib.rb create` 表明使用创建功能
