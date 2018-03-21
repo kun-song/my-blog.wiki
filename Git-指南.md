@@ -12,7 +12,7 @@
 
 #### git reset
 
-`git reset HEAD a` 会将 a 从索引区移除，但修改会保留在工作区，即回到已 `add`，但未 `commit` 的状态。
+`git reset HEAD a` 会将 a 从索引区移除，但修改会保留在工作区，即回到未 `add` 的状态。
 
 #### git checkout
 
