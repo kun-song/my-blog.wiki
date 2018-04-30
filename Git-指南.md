@@ -1,3 +1,9 @@
+## 配置
+
+* 查看配置：`git config --list`
+* 用户名：`git config --global user.name "Song Kun"`
+* 邮箱：`git config --global user.email songkun.fp@gmail.com`
+
 ## 撤销修改
 
 若存在 a b 两个文件，都已经被修改，现在要撤销对 a 的修改。
