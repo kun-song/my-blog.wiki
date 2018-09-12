@@ -5,6 +5,8 @@
   + 更老的位置
     - Ctrl + O & Ctrl + I
 
+* 复制
+  + word: Esc + yiw
 
 * 居中
   + `zz` 居中
